@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby shower de Julieta</title>
+<meta name="description" content="Te invitamos al baby shower de Julieta: domingo 13 de diciembre a las 15:00 en Limache.">
+<meta property="og:title" content="Baby shower de Julieta">
+<meta property="og:description" content="Domingo 13 de diciembre, 15:00 horas · Avda. Los Laureles, Poste 132, Limache">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FCE3EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Fraunces:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@600;700&display=swap">
+<style>
+  /* Invitación vertical pensada para celular: ilustración, saludo, cuenta regresiva, fecha, lugar, confirmación */
+  :root {
+    --papel: #FFFAF8;
+    --rosa-suave: #FCE3EA;
+    --rosa: #C2557F;
+    --frambuesa: #A83E68;
+    --ciruela: #8F3A5C;
+    --tinta: #6F3B4C;
+    --blanco: #FFFFFF;
+    --display: 'Alex Brush', 'Brush Script MT', cursive;
+    --texto: 'Fraunces', Georgia, serif;
+    --etiqueta: 'Quicksand', 'Trebuchet MS', sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--papel); }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--texto);
+    font-size: 19px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  h1, h2, p { margin: 0; }
+  a { color: var(--ciruela); }
+  button, a, textarea { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid var(--frambuesa); outline-offset: 2px; }
+
+  .pagina { width: 100%; max-width: 480px; margin: 0 auto; overflow-x: clip; display: flex; flex-direction: column; align-items: center; }
+  .contenido {
+    width: 100%;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center;
+  }
+  .etiqueta { font-family: var(--etiqueta); font-size: 14px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--ciruela); }
+  .guion { font-family: var(--display); font-weight: 400; line-height: 1.1; color: var(--rosa); }
+
+  /* Ilustración */
+  .hero { position: relative; width: 100%; aspect-ratio: 440 / 560; }
+  .hero svg.capa { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .columpio { transform-origin: 50% 10%; animation: columpio 5s ease-in-out infinite; }
+  .mariposa { position: absolute; height: auto; animation: vuelo 6s ease-in-out infinite; }
+  @keyframes columpio { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+  @keyframes vuelo { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 50% { transform: translate(8px, -14px) rotate(8deg); } }
+
+  .titulo { display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
+  .titulo h1 { font-size: 112px; }
+  .saludo { display: flex; flex-direction: column; gap: 10px; max-width: 24em; }
+  .saludo h2 { font-size: 30px; font-style: italic; font-weight: 400; line-height: 1.2; text-wrap: balance; }
+
+  /* Cuenta regresiva */
+  .cuenta { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .reloj { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .reloj div { aspect-ratio: 1 / 1; border-radius: 50%; background: var(--rosa-suave); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .reloj strong { font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--frambuesa); }
+  .reloj span { font-family: var(--etiqueta); font-size: 12px; font-weight: 700; }
+
+  /* Fecha */
+  .fecha { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .fecha .guion { font-size: 46px; }
+  .fecha .cuando { font-size: 22px; font-weight: 600; }
+  .calendario {
+    width: 100%; max-width: 340px; padding: 18px 16px; border-radius: 28px; background: var(--blanco);
+    box-shadow: 0 6px 22px rgba(194, 85, 127, .14);
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px;
+    font-family: var(--etiqueta); font-size: 14px; font-weight: 600;
+  }
+  .calendario .dia-semana { padding-block: 4px; font-weight: 700; color: var(--ciruela); }
+  .calendario .dia { justify-self: center; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .calendario .marcado { background: var(--frambuesa); color: var(--blanco); }
+
+  /* Lugar */
+  .lugar { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lugar h2 { font-size: 46px; }
+  .mapa {
+    position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 32px; overflow: hidden;
+    border: 6px solid var(--blanco); box-shadow: 0 6px 22px rgba(194, 85, 127, .18); background: var(--rosa-suave);
+  }
+  .mapa iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .boton-borde {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px;
+    border: 2px solid var(--rosa); border-radius: 999px; font-family: var(--etiqueta); font-size: 16px; font-weight: 700; text-decoration: none;
+  }
+
+  /* Confirmación */
+  .confirmar {
+    width: 100%; margin-top: 44px; padding: 44px 24px 24px;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    background: var(--rosa-suave); border-radius: 48px 48px 0 0;
+    display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
+  }
+  .confirmar h2 { font-size: 50px; color: var(--frambuesa); text-wrap: balance; }
+  .opciones { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; }
+  .opcion {
+    flex: 1 1 170px; min-height: 56px; padding: 12px 16px; border: 2px solid var(--frambuesa); border-radius: 999px;
+    background: var(--blanco); color: var(--ciruela); font-family: var(--etiqueta); font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .opcion[aria-pressed="true"] { background: var(--frambuesa); color: var(--blanco); }
+  .envio { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .campo { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+  .campo label { font-family: var(--etiqueta); font-size: 15px; font-weight: 700; }
+  .campo textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid #D98BA5; border-radius: 18px; background: var(--blanco);
+    color: var(--tinta); font-family: var(--texto); font-size: 18px; resize: vertical;
+  }
+  .tarjeta {
+    width: 100%; padding: 18px 16px; border: 2px dashed #E58BA8; border-radius: 32px; background: var(--blanco);
+    box-shadow: 0 6px 22px rgba(194, 85, 127, .14);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px;
+    color: var(--tinta); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .tarjeta:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(194, 85, 127, .24); }
+  .tarjeta svg { flex: 0 0 auto; width: 104px; height: 104px; }
+  .tarjeta .texto { flex: 1 1 190px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .tarjeta .texto strong { font-size: 21px; font-weight: 600; line-height: 1.2; }
+  .pastilla {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 22px; border-radius: 999px;
+    background: var(--frambuesa); color: var(--blanco); font-family: var(--etiqueta); font-size: 16px; font-weight: 700;
+  }
+  .flores-pie { width: 100%; max-width: 260px; height: auto; display: block; }
+
+  /* Botón de música */
+  .musica {
+    position: fixed; z-index: 20;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    width: 76px; padding: 0; border: 0; background: transparent;
+    display: flex; flex-direction: column; align-items: center;
+    color: var(--ciruela); font-family: var(--etiqueta); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .musica .flor { position: relative; display: block; width: 68px; height: 68px; filter: drop-shadow(0 3px 6px rgba(143, 58, 92, .35)); }
+  .musica .flor svg.petalos { display: block; width: 100%; height: 100%; }
+  .musica[aria-pressed="true"] .petalos { animation: gira 7s linear infinite; }
+  .musica .centro {
+    position: absolute; top: 19px; left: 19px; width: 30px; height: 30px; border-radius: 50%; background: var(--blanco);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .musica .rotulo { padding: 1px 8px; border-radius: 999px; background: var(--blanco); }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .columpio, .mariposa, .musica[aria-pressed="true"] .petalos { animation: none; }
+    .tarjeta { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<button type="button" class="musica" id="musica" aria-pressed="false" aria-label="Escuchar música">
+  <span class="flor">
+    <svg class="petalos" viewBox="-28 -28 56 56" aria-hidden="true"><use href="#cj-fl"></use></svg>
+    <span class="centro">
+      <svg id="icono-nota" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="#A83E68"><path d="M9 4V15.500A3.500 3 0 1 0 11 18.200V8.400L19 6.600V13.500A3.500 3 0 1 0 21 16.200V2Z"></path></svg>
+      <svg id="icono-pausa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="#A83E68" hidden><rect x="5" y="4" width="5" height="16" rx="1.500"></rect><rect x="14" y="4" width="5" height="16" rx="1.500"></rect></svg>
+    </span>
+  </span>
+  <span class="rotulo" id="rotulo-musica">Música</span>
+</button>
+
+<main class="pagina">
+
+  <div class="hero" aria-hidden="true">
+    <svg class="capa" viewBox="0 0 440 560" style="overflow: hidden">
+      <defs>
+        <filter id="cj-agua" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="7" result="n"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="26" result="d"></feDisplacementMap>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.8 0 0 0 -.1" result="a"></feColorMatrix>
+          <feComposite in="d" in2="a" operator="in"></feComposite>
+        </filter>
+        <filter id="cj-trazo" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="3"></feDisplacementMap>
+        </filter>
+        <radialGradient id="cj-pet" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="27">
+          <stop offset="0" stop-color="#E9809F"></stop>
+          <stop offset=".5" stop-color="#F8C4D3"></stop>
+          <stop offset="1" stop-color="#FDE6EC"></stop>
+        </radialGradient>
+        <path id="cj-p" d="M0 0C-11-6-14-20-4-26L0-22L4-26C14-20 11-6 0 0Z"></path>
+        <g id="cj-fl">
+          <g fill="url(#cj-pet)" stroke="#FFFFFF" stroke-width=".8">
+            <use href="#cj-p"></use>
+            <use href="#cj-p" transform="rotate(72)"></use>
+            <use href="#cj-p" transform="rotate(144)"></use>
+            <use href="#cj-p" transform="rotate(216)"></use>
+            <use href="#cj-p" transform="rotate(288)"></use>
+          </g>
+          <circle r="3.500" fill="#C9507C"></circle>
+          <g fill="#C9507C">
+            <circle cx="0" cy="-9" r="1.200"></circle><circle cx="8.600" cy="-2.800" r="1.200"></circle><circle cx="5.300" cy="7.300" r="1.200"></circle><circle cx="-5.300" cy="7.300" r="1.200"></circle><circle cx="-8.600" cy="-2.800" r="1.200"></circle>
+          </g>
+        </g>
+        <g id="cj-brote">
+          <path d="M0 0C-5-3-6-10 0-14C6-10 5-3 0 0Z" fill="#F4AEC3" stroke="#FFFFFF" stroke-width=".6"></path>
+        </g>
+      </defs>
+
+      <circle cx="220" cy="285" r="178" fill="#FBD5E0" opacity=".8" filter="url(#cj-agua)"></circle>
+      <ellipse cx="96" cy="400" rx="96" ry="74" fill="#FDE3D8" opacity=".75" filter="url(#cj-agua)"></ellipse>
+      <ellipse cx="360" cy="196" rx="82" ry="66" fill="#FCE9EE" opacity=".9" filter="url(#cj-agua)"></ellipse>
+      <ellipse cx="220" cy="552" rx="260" ry="46" fill="#F9D2DD" opacity=".75" filter="url(#cj-agua)"></ellipse>
+
+      <g fill="none" stroke="#B98A7E" stroke-linecap="round" filter="url(#cj-trazo)">
+        <path d="M-10 70C80 40 150 88 230 62C300 40 370 62 450 28" stroke-width="9"></path>
+        <path d="M70 58C90 34 112 26 136 22" stroke-width="4"></path>
+        <path d="M214 66C232 88 246 96 268 102" stroke-width="3.500"></path>
+        <path d="M330 48C350 28 366 20 392 12" stroke-width="4"></path>
+        <path d="M30 60C24 80 28 98 16 116" stroke-width="3.500"></path>
+        <path d="M392 46C400 70 412 84 428 96" stroke-width="3.500"></path>
+      </g>
+
+      <g filter="url(#cj-trazo)">
+        <use href="#cj-brote" transform="translate(146 18) rotate(40)"></use>
+        <use href="#cj-brote" transform="translate(278 106) rotate(110)"></use>
+        <use href="#cj-brote" transform="translate(400 8) rotate(50)"></use>
+        <use href="#cj-brote" transform="translate(12 124) rotate(190)"></use>
+        <use href="#cj-brote" transform="translate(434 104) rotate(130)"></use>
+        <use href="#cj-fl" transform="translate(24 48) rotate(12) scale(1.050)"></use>
+        <use href="#cj-fl" transform="translate(84 40) rotate(40) scale(.8)"></use>
+        <use href="#cj-fl" transform="translate(112 74) rotate(-20) scale(1.150)"></use>
+        <use href="#cj-fl" transform="translate(176 58) rotate(60) scale(.72)"></use>
+        <use href="#cj-fl" transform="translate(226 34) rotate(5) scale(1)"></use>
+        <use href="#cj-fl" transform="translate(246 84) rotate(30) scale(.7)"></use>
+        <use href="#cj-fl" transform="translate(344 62) rotate(-30) scale(1.100)"></use>
+        <use href="#cj-fl" transform="translate(358 22) rotate(18) scale(.82)"></use>
+        <use href="#cj-fl" transform="translate(414 52) rotate(48) scale(.96)"></use>
+        <use href="#cj-fl" transform="translate(22 96) rotate(70) scale(.6)"></use>
+      </g>
+
+      <g opacity=".9">
+        <use href="#cj-p" fill="#F8C4D3" transform="translate(58 214) rotate(40) scale(.42)"></use>
+        <use href="#cj-p" fill="#F4AEC3" transform="translate(32 310) rotate(120) scale(.36)"></use>
+        <use href="#cj-p" fill="#F8C4D3" transform="translate(394 300) rotate(-30) scale(.42)"></use>
+        <use href="#cj-p" fill="#F4AEC3" transform="translate(372 420) rotate(70) scale(.34)"></use>
+        <use href="#cj-p" fill="#F8C4D3" transform="translate(62 470) rotate(200) scale(.4)"></use>
+      </g>
+
+      <g>
+        <use href="#cj-fl" transform="translate(40 536) rotate(10) scale(.9)"></use>
+        <use href="#cj-fl" transform="translate(96 546) rotate(50) scale(.62)"></use>
+        <use href="#cj-fl" transform="translate(348 546) rotate(20) scale(.66)"></use>
+        <use href="#cj-fl" transform="translate(404 532) rotate(70) scale(.94)"></use>
+      </g>
+    </svg>
+
+    <svg class="capa columpio" viewBox="0 0 440 560" style="overflow: visible">
+      <defs>
+        <radialGradient id="cj-piel" cx=".5" cy=".42" r=".62">
+          <stop offset="0" stop-color="#FFFFFF"></stop>
+          <stop offset=".72" stop-color="#FFF8F5"></stop>
+          <stop offset="1" stop-color="#F8E2DF"></stop>
+        </radialGradient>
+        <linearGradient id="cj-vestido" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FBD3DF"></stop>
+          <stop offset="1" stop-color="#F2A0BA"></stop>
+        </linearGradient>
+        <radialGradient id="cj-rubor">
+          <stop offset="0" stop-color="#F08FAC" stop-opacity=".75"></stop>
+          <stop offset="1" stop-color="#F08FAC" stop-opacity="0"></stop>
+        </radialGradient>
+      </defs>
+
+      <g fill="none" stroke="#C9A08F" stroke-width="3" stroke-linecap="round">
+        <path d="M132 72L128 458"></path>
+        <path d="M308 50L312 458"></path>
+      </g>
+      <use href="#cj-fl" transform="translate(130 200) rotate(20) scale(.42)"></use>
+      <use href="#cj-fl" transform="translate(129 300) rotate(60) scale(.34)"></use>
+      <use href="#cj-fl" transform="translate(310 150) rotate(10) scale(.36)"></use>
+      <use href="#cj-fl" transform="translate(311 262) rotate(40) scale(.42)"></use>
+
+      <rect x="108" y="454" width="224" height="15" rx="7.500" fill="#D7B2A0" stroke="#B98A7E" stroke-width="1.500"></rect>
+      <use href="#cj-fl" transform="translate(114 460) rotate(30) scale(.5)"></use>
+      <use href="#cj-fl" transform="translate(326 460) rotate(0) scale(.5)"></use>
+
+      <g fill="none" stroke-linecap="round">
+        <path d="M194 452L190 494" stroke="#E7CFCB" stroke-width="27"></path>
+        <path d="M246 452L250 494" stroke="#E7CFCB" stroke-width="27"></path>
+        <path d="M194 452L190 494" stroke="#FFFBF8" stroke-width="24"></path>
+        <path d="M246 452L250 494" stroke="#FFFBF8" stroke-width="24"></path>
+      </g>
+      <ellipse cx="187" cy="506" rx="18" ry="12" fill="#F2A0BA" stroke="#D9799A" stroke-width="1.200" transform="rotate(-8 187 506)"></ellipse>
+      <ellipse cx="253" cy="506" rx="18" ry="12" fill="#F2A0BA" stroke="#D9799A" stroke-width="1.200" transform="rotate(8 253 506)"></ellipse>
+
+      <path d="M186 346C200 338 240 338 254 346L298 448Q220 480 142 448Z" fill="url(#cj-vestido)" stroke="#E08AA8" stroke-width="1.200"></path>
+      <path d="M151 438Q220 468 289 438" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-dasharray=".5 10"></path>
+      <g fill="#FFFFFF" opacity=".8">
+        <circle cx="190" cy="392" r="2.500"></circle><circle cx="222" cy="410" r="2.500"></circle><circle cx="250" cy="388" r="2.500"></circle><circle cx="172" cy="424" r="2.500"></circle><circle cx="268" cy="424" r="2.500"></circle><circle cx="218" cy="376" r="2.500"></circle>
+      </g>
+
+      <g fill="none" stroke-linecap="round">
+        <path d="M192 368Q160 376 136 352" stroke="#E7CFCB" stroke-width="25"></path>
+        <path d="M248 368Q280 376 304 352" stroke="#E7CFCB" stroke-width="25"></path>
+        <path d="M192 368Q160 376 136 352" stroke="#FFFBF8" stroke-width="22"></path>
+        <path d="M248 368Q280 376 304 352" stroke="#FFFBF8" stroke-width="22"></path>
+      </g>
+      <path d="M204 352C192 340 182 344 184 354C182 364 192 368 204 356ZM236 352C248 340 258 344 256 354C258 364 248 368 236 356Z" fill="#E87FA2" stroke="#D0628A" stroke-width="1"></path>
+      <circle cx="220" cy="354" r="6" fill="#D9648D"></circle>
+
+      <ellipse cx="180" cy="150" rx="29" ry="78" fill="url(#cj-piel)" stroke="#E7CFCB" stroke-width="1.500" transform="rotate(-11 180 150)"></ellipse>
+      <ellipse cx="181" cy="156" rx="14" ry="58" fill="#F9C9D6" transform="rotate(-11 181 156)"></ellipse>
+      <path d="M250 212C246 170 256 120 280 92C298 76 314 96 306 124C298 156 280 190 270 214Z" fill="url(#cj-piel)" stroke="#E7CFCB" stroke-width="1.500"></path>
+      <path d="M258 202C258 170 266 134 282 110C292 100 300 110 295 128C288 154 274 182 266 204Z" fill="#F9C9D6"></path>
+
+      <ellipse cx="220" cy="268" rx="80" ry="70" fill="url(#cj-piel)" stroke="#E7CFCB" stroke-width="1.500"></ellipse>
+      <circle cx="168" cy="292" r="22" fill="url(#cj-rubor)"></circle>
+      <circle cx="272" cy="292" r="22" fill="url(#cj-rubor)"></circle>
+
+      <g fill="#4C2A36">
+        <ellipse cx="188" cy="270" rx="9.500" ry="12"></ellipse>
+        <ellipse cx="252" cy="270" rx="9.500" ry="12"></ellipse>
+      </g>
+      <g fill="#FFFFFF">
+        <circle cx="191" cy="265" r="3.500"></circle>
+        <circle cx="255" cy="265" r="3.500"></circle>
+        <circle cx="185" cy="275" r="1.500"></circle>
+        <circle cx="249" cy="275" r="1.500"></circle>
+      </g>
+      <g fill="none" stroke="#4C2A36" stroke-width="2" stroke-linecap="round">
+        <path d="M179 263L172 258"></path>
+        <path d="M178 269L170 267"></path>
+        <path d="M261 263L268 258"></path>
+        <path d="M262 269L270 267"></path>
+      </g>
+      <path d="M220 296C214 290 209 288 210 284C211 280 217 280 220 284C223 280 229 280 230 284C231 288 226 290 220 296Z" fill="#E87FA2"></path>
+      <path d="M220 296C219 304 209 307 204 301M220 296C221 304 231 307 236 301" fill="none" stroke="#B5667F" stroke-width="2" stroke-linecap="round"></path>
+
+      <path d="M172 212C146 186 128 192 130 212C128 234 148 236 172 212Z" fill="#EE8FAE" stroke="#D0628A" stroke-width="1.200"></path>
+      <path d="M172 212C196 188 216 194 214 214C216 236 194 236 172 212Z" fill="#F4A9C0" stroke="#D0628A" stroke-width="1.200"></path>
+      <path d="M172 212C156 208 146 206 138 212M172 212C188 208 198 208 206 214" fill="none" stroke="#D0628A" stroke-width="1" stroke-linecap="round"></path>
+      <path d="M168 220C160 236 158 248 150 256L164 250L172 256C172 242 174 232 176 220Z" fill="#F4A9C0" stroke="#D0628A" stroke-width="1"></path>
+      <circle cx="172" cy="212" r="8" fill="#D9648D"></circle>
+    </svg>
+
+    <svg class="mariposa" viewBox="0 0 48 40" style="left: 5%; top: 39%; width: 11%">
+      <g fill="#F19CB8" stroke="#FFFFFF" stroke-width=".8">
+        <path d="M24 20C16 4 2 4 4 14C5 22 16 24 24 20Z"></path>
+        <path d="M24 21C14 24 8 34 14 36C20 38 24 28 24 21Z"></path>
+        <path d="M24 20C32 4 46 4 44 14C43 22 32 24 24 20Z"></path>
+        <path d="M24 21C34 24 40 34 34 36C28 38 24 28 24 21Z"></path>
+      </g>
+      <path d="M24 14V30" fill="none" stroke="#6F3B4C" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="mariposa" viewBox="0 0 48 40" style="right: 4%; top: 62%; width: 9%; animation-delay: -2.500s">
+      <g fill="#F9C9D6" stroke="#FFFFFF" stroke-width=".8">
+        <path d="M24 20C16 4 2 4 4 14C5 22 16 24 24 20Z"></path>
+        <path d="M24 21C14 24 8 34 14 36C20 38 24 28 24 21Z"></path>
+        <path d="M24 20C32 4 46 4 44 14C43 22 32 24 24 20Z"></path>
+        <path d="M24 21C34 24 40 34 34 36C28 38 24 28 24 21Z"></path>
+      </g>
+      <path d="M24 14V30" fill="none" stroke="#6F3B4C" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </div>
+
+  <div class="contenido">
+    <header class="titulo">
+      <p class="etiqueta">Baby shower de</p>
+      <h1 class="guion">Julieta</h1>
+    </header>
+
+    <section class="saludo">
+      <h2 id="saludo">¡Hola!</h2>
+      <p id="mensaje">Muy pronto llega nuestra Julieta y queremos celebrarlo contigo. Te esperamos para compartir una tarde llena de flores y cariño.</p>
+    </section>
+
+    <section class="cuenta" id="cuenta">
+      <h2 class="etiqueta">Ya falta poquito</h2>
+      <div class="reloj">
+        <div><strong id="dd">--</strong><span>días</span></div>
+        <div><strong id="hh">--</strong><span>horas</span></div>
+        <div><strong id="mm">--</strong><span>min</span></div>
+        <div><strong id="ss">--</strong><span>seg</span></div>
+      </div>
+    </section>
+    <p id="hoy" hidden style="font-size: 26px; font-style: italic">¡Hoy es el gran día!</p>
+
+    <section class="fecha">
+      <div>
+        <p class="guion">Diciembre 2026</p>
+        <p class="cuando">Domingo 13, a las 15:00 horas</p>
+      </div>
+      <div class="calendario" id="calendario" aria-hidden="true"></div>
+    </section>
+
+    <section class="lugar">
+      <div>
+        <h2 class="guion">¿Dónde?</h2>
+        <p>Avda. Los Laureles, Poste 132<br>Limache</p>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa de Avenida Los Laureles, Limache" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Avenida%20Los%20Laureles%2C%20Limache%2C%20Chile&z=15&output=embed"></iframe>
+      </div>
+      <a class="boton-borde" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Avenida%20Los%20Laureles%2C%20Limache%2C%20Chile">Cómo llegar</a>
+    </section>
+  </div>
+
+  <section class="confirmar">
+    <div>
+      <h2 class="guion" id="pregunta">¿Podrás acompañarnos?</h2>
+      <p id="plazo">Confírmanos antes del 10 de diciembre.</p>
+    </div>
+
+    <div class="opciones">
+      <button type="button" class="opcion" id="opcion-si" aria-pressed="false">Sí, asistiré</button>
+      <button type="button" class="opcion" id="opcion-no" aria-pressed="false">No podré ir</button>
+    </div>
+
+    <div class="envio" id="envio" hidden>
+      <div class="campo">
+        <label for="mensaje-julieta">Un mensajito para Julieta (opcional)</label>
+        <textarea id="mensaje-julieta" rows="3"></textarea>
+      </div>
+      <a class="tarjeta" id="enlace-whatsapp" target="_blank" rel="noopener" href="https://wa.me/56982858212">
+        <svg viewBox="0 0 96 96" aria-hidden="true">
+          <ellipse cx="34" cy="24" rx="8" ry="20" fill="#FFFFFF" stroke="#D0628A" stroke-width="1.200" transform="rotate(-10 34 24)"></ellipse>
+          <ellipse cx="34" cy="26" rx="3.500" ry="13" fill="#F9C9D6" transform="rotate(-10 34 26)"></ellipse>
+          <ellipse cx="62" cy="24" rx="8" ry="20" fill="#FFFFFF" stroke="#D0628A" stroke-width="1.200" transform="rotate(10 62 24)"></ellipse>
+          <ellipse cx="62" cy="26" rx="3.500" ry="13" fill="#F9C9D6" transform="rotate(10 62 26)"></ellipse>
+          <path d="M48 26A32 31 0 0 1 48 88C42 88 37 87 32 85L16 90L21 75C17 70 16 63 16 57A32 31 0 0 1 48 26Z" fill="#E87FA2" stroke="#C9507C" stroke-width="1.500" stroke-linejoin="round"></path>
+          <g transform="translate(24 33)"><path d="M17 14C18.500 13 20 13.500 20.700 15L22 18C22.400 19 22.100 19.900 21.300 20.600L20.100 21.600C21.100 24.200 23.100 26.200 25.800 27.300L26.800 26.100C27.500 25.300 28.400 25 29.400 25.400L32.400 26.700C33.900 27.400 34.400 28.900 33.400 30.400C32.400 31.800 30.800 32.700 29.100 32.400C21.600 31.100 16.400 25.900 15.100 18.400C14.800 16.700 15.700 15.100 17 14Z" fill="#FFFFFF"></path></g>
+          <use href="#cj-fl" transform="translate(80 30) rotate(30) scale(.42)"></use>
+        </svg>
+        <span class="texto">
+          <strong id="texto-whatsapp">Te dejamos el mensaje listo</strong>
+          <span class="pastilla">Enviar por WhatsApp</span>
+        </span>
+      </a>
+    </div>
+
+    <svg class="flores-pie" viewBox="0 0 300 70" aria-hidden="true">
+      <use href="#cj-fl" transform="translate(80 44) rotate(20) scale(.7)"></use>
+      <use href="#cj-fl" transform="translate(150 34) rotate(0) scale(1.100)"></use>
+      <use href="#cj-fl" transform="translate(220 44) rotate(50) scale(.7)"></use>
+    </svg>
+  </section>
+</main>
+
+<script>
+  // Datos del evento: cambia aquí si algo se mueve
+  const EVENTO = {
+    inicio: new Date(2026, 11, 13, 15, 0, 0),
+    whatsapp: '56982858212',
+    cuandoTexto: 'el domingo 13 de diciembre a las 15:00',
+    plazoTexto: '10 de diciembre'
+  };
+
+  // Invitados desde el link: ?i1=Camila&i2=Andrés
+  const params = new URLSearchParams(location.search);
+  const i1 = (params.get('i1') || '').trim();
+  const i2 = (params.get('i2') || '').trim();
+  const une = /^(i|í|hi(?![ea]))/i.test(i2) ? ' e ' : ' y ';
+  const nombre = i1 && i2 ? i1 + une + i2 : (i1 || i2);
+  const plural = Boolean(i1 && i2);
+
+  const $ = (id) => document.getElementById(id);
+  $('saludo').textContent = nombre ? '¡Hola, ' + nombre + '!' : '¡Hola!';
+  $('mensaje').textContent = plural
+    ? 'Muy pronto llega nuestra Julieta y queremos celebrarlo con ustedes. Los esperamos para compartir una tarde llena de flores y cariño.'
+    : 'Muy pronto llega nuestra Julieta y queremos celebrarlo contigo. Te esperamos para compartir una tarde llena de flores y cariño.';
+  $('pregunta').textContent = plural ? '¿Podrán acompañarnos?' : '¿Podrás acompañarnos?';
+  $('plazo').textContent = (plural ? 'Confírmennos' : 'Confírmanos') + ' antes del ' + EVENTO.plazoTexto + '.';
+  $('opcion-si').textContent = plural ? 'Sí, asistiremos' : 'Sí, asistiré';
+  $('opcion-no').textContent = plural ? 'No podremos ir' : 'No podré ir';
+  $('texto-whatsapp').textContent = plural ? 'Les dejamos el mensaje listo' : 'Te dejamos el mensaje listo';
+  if (nombre) document.title = 'Baby shower de Julieta · ' + nombre;
+
+  // Cuenta regresiva
+  const dos = (n) => String(n).padStart(2, '0');
+  function actualizarCuenta() {
+    const resta = Math.floor((EVENTO.inicio.getTime() - Date.now()) / 1000);
+    if (resta <= 0) {
+      $('cuenta').hidden = true;
+      $('hoy').hidden = false;
+      return false;
+    }
+    $('dd').textContent = Math.floor(resta / 86400);
+    $('hh').textContent = dos(Math.floor(resta / 3600) % 24);
+    $('mm').textContent = dos(Math.floor(resta / 60) % 60);
+    $('ss').textContent = dos(resta % 60);
+    return true;
+  }
+  if (actualizarCuenta()) {
+    const reloj = setInterval(() => { if (!actualizarCuenta()) clearInterval(reloj); }, 1000);
+  }
+
+  // Calendario del mes del evento
+  (function () {
+    const cal = $('calendario');
+    ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((d) => {
+      const s = document.createElement('span');
+      s.className = 'dia-semana';
+      s.textContent = d;
+      cal.appendChild(s);
+    });
+    const anio = EVENTO.inicio.getFullYear();
+    const mes = EVENTO.inicio.getMonth();
+    const vacios = (new Date(anio, mes, 1).getDay() + 6) % 7;
+    const total = new Date(anio, mes + 1, 0).getDate();
+    for (let i = 0; i < vacios; i++) cal.appendChild(document.createElement('span'));
+    for (let n = 1; n <= total; n++) {
+      const s = document.createElement('span');
+      s.className = 'dia' + (n === EVENTO.inicio.getDate() ? ' marcado' : '');
+      s.textContent = n;
+      cal.appendChild(s);
+    }
+  })();
+
+  // Confirmación por WhatsApp
+  let respuesta = null;
+  function armarWhatsapp() {
+    const quien = nombre ? (plural ? 'Somos ' : 'Soy ') + nombre + '. ' : '';
+    let texto = '¡Hola! ' + quien;
+    texto += respuesta === 'si'
+      ? (plural ? 'Confirmamos que vamos' : 'Confirmo que voy') + ' al baby shower de Julieta ' + EVENTO.cuandoTexto + '.'
+      : (plural ? 'Lamentablemente no podremos ir' : 'Lamentablemente no podré ir') + ' al baby shower de Julieta. ¡Un abrazo!';
+    const extra = $('mensaje-julieta').value.trim();
+    if (extra) texto += '\n\nMensaje para Julieta: ' + extra;
+    $('enlace-whatsapp').href = 'https://wa.me/' + EVENTO.whatsapp + '?text=' + encodeURIComponent(texto);
+  }
+  function elegir(valor) {
+    respuesta = valor;
+    $('opcion-si').setAttribute('aria-pressed', String(valor === 'si'));
+    $('opcion-no').setAttribute('aria-pressed', String(valor === 'no'));
+    $('envio').hidden = false;
+    armarWhatsapp();
+  }
+  $('opcion-si').addEventListener('click', () => elegir('si'));
+  $('opcion-no').addEventListener('click', () => elegir('no'));
+  $('mensaje-julieta').addEventListener('input', armarWhatsapp);
+
+  // Música: canción de cuna de Brahms (dominio público) en cajita musical, generada en el navegador
+  const C = 72, D = 74, E = 76, F = 77, G = 79, A = 81, B = 83, H = 84;
+  const MELODIA = [
+    [E, .5], [E, .5],
+    [G, 1.5], [E, .5], [E, 1], [G, 2], [E, .5], [G, .5],
+    [H, 1], [B, 1.5], [A, .5], [A, 1], [G, 1], [D, .5], [E, .5],
+    [F, 1], [D, 1], [D, .5], [E, .5], [F, 2], [D, .5], [F, .5],
+    [B, .5], [A, .5], [G, 1], [B, 1], [H, 2], [C, .5], [C, .5],
+    [H, 2], [A, .5], [F, .5], [G, 2], [E, .5], [C, .5],
+    [F, 1], [G, 1], [A, 1], [G, 2], [C, .5], [C, .5],
+    [H, 2], [A, .5], [F, .5], [G, 2], [E, .5], [C, .5],
+    [F, 1], [E, 1], [D, 1], [C, 3]
+  ];
+  const BAJOS = [48, 48, 55, 55, 55, 55, 55, 48, 53, 48, 53, 48, 53, 48, 55, 48];
+  const PULSO = .5;
+  let audio = null;
+  let siguiente = null;
+
+  function sonarNota(midi, inicio, volumen, largo) {
+    const hz = 440 * Math.pow(2, (midi - 69) / 12);
+    [[1, 1], [2, .28], [4, .1]].forEach(([arm, peso]) => {
+      const osc = audio.ctx.createOscillator();
+      const env = audio.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = hz * arm;
+      env.gain.setValueAtTime(.0001, inicio);
+      env.gain.exponentialRampToValueAtTime(volumen * peso, inicio + .008);
+      env.gain.exponentialRampToValueAtTime(.0001, inicio + largo / arm);
+      osc.connect(env);
+      env.connect(audio.salida);
+      osc.start(inicio);
+      osc.stop(inicio + largo / arm + .05);
+    });
+  }
+  function programarVuelta(inicio) {
+    if (!audio) return;
+    let t = inicio;
+    MELODIA.forEach(([midi, pulsos]) => {
+      sonarNota(midi, t, .22, 1.6);
+      t += pulsos * PULSO;
+    });
+    BAJOS.forEach((midi, i) => sonarNota(midi + 12, inicio + (1 + i * 3) * PULSO, .09, 2));
+    const fin = t + 1;
+    siguiente = setTimeout(() => programarVuelta(fin), Math.max((fin - audio.ctx.currentTime - .5) * 1000, 0));
+  }
+  function iniciarMusica() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return false;
+    const ctx = new Ctx();
+    const salida = ctx.createGain();
+    salida.gain.value = .7;
+    salida.connect(ctx.destination);
+    audio = { ctx, salida };
+    ctx.resume();
+    programarVuelta(ctx.currentTime + .1);
+    return true;
+  }
+  function detenerMusica() {
+    clearTimeout(siguiente);
+    const actual = audio;
+    audio = null;
+    if (!actual) return;
+    actual.salida.gain.setTargetAtTime(0, actual.ctx.currentTime, .08);
+    setTimeout(() => actual.ctx.close(), 400);
+  }
+  function pintarBotonMusica(sonando) {
+    $('musica').setAttribute('aria-pressed', String(sonando));
+    $('musica').setAttribute('aria-label', sonando ? 'Pausar la música' : 'Escuchar música');
+    $('rotulo-musica').textContent = sonando ? 'Pausar' : 'Música';
+    $('icono-nota').hidden = sonando;
+    $('icono-pausa').hidden = !sonando;
+  }
+  $('musica').addEventListener('click', () => {
+    if (audio) {
+      detenerMusica();
+      pintarBotonMusica(false);
+    } else if (iniciarMusica()) {
+      pintarBotonMusica(true);
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && audio) {
+      detenerMusica();
+      pintarBotonMusica(false);
+    }
+  });
+</script>
+</body>
+</html>
