@@ -424,16 +424,7 @@
       <p id="plazo">Confírmanos antes del 10 de diciembre.</p>
     </div>
 
-    <div class="opciones">
-      <button type="button" class="opcion" id="opcion-si" aria-pressed="false">Sí, asistiré</button>
-      <button type="button" class="opcion" id="opcion-no" aria-pressed="false">No podré ir</button>
-    </div>
-
-    <div class="envio" id="envio" hidden>
-      <div class="campo">
-        <label for="mensaje-julieta">Un mensajito para Julieta (opcional)</label>
-        <textarea id="mensaje-julieta" rows="3"></textarea>
-      </div>
+    <div class="envio">
       <a class="tarjeta" id="enlace-whatsapp" target="_blank" rel="noopener" href="https://wa.me/56982858212">
         <svg viewBox="0 0 96 96" aria-hidden="true">
           <ellipse cx="34" cy="24" rx="8" ry="20" fill="#FFFFFF" stroke="#D0628A" stroke-width="1.200" transform="rotate(-10 34 24)"></ellipse>
@@ -446,7 +437,7 @@
         </svg>
         <span class="texto">
           <strong id="texto-whatsapp">Te dejamos el mensaje listo</strong>
-          <span class="pastilla">Enviar por WhatsApp</span>
+          <span class="pastilla">Confirmar por WhatsApp</span>
         </span>
       </a>
     </div>
@@ -483,8 +474,6 @@
     : 'Muy pronto llega nuestra Julieta y queremos celebrarlo contigo. Te esperamos para compartir una tarde llena de flores y cariño.';
   $('pregunta').textContent = plural ? '¿Podrán acompañarnos?' : '¿Podrás acompañarnos?';
   $('plazo').textContent = (plural ? 'Confírmennos' : 'Confírmanos') + ' antes del ' + EVENTO.plazoTexto + '.';
-  $('opcion-si').textContent = plural ? 'Sí, asistiremos' : 'Sí, asistiré';
-  $('opcion-no').textContent = plural ? 'No podremos ir' : 'No podré ir';
   $('texto-whatsapp').textContent = plural ? 'Les dejamos el mensaje listo' : 'Te dejamos el mensaje listo';
   if (nombre) document.title = 'Baby shower de Julieta · ' + nombre;
 
@@ -530,27 +519,12 @@
   })();
 
   // Confirmación por WhatsApp
-  let respuesta = null;
-  function armarWhatsapp() {
+  (function () {
     const quien = nombre ? (plural ? 'Somos ' : 'Soy ') + nombre + '. ' : '';
-    let texto = '¡Hola! ' + quien;
-    texto += respuesta === 'si'
-      ? (plural ? 'Confirmamos que vamos' : 'Confirmo que voy') + ' al baby shower de Julieta ' + EVENTO.cuandoTexto + '.'
-      : (plural ? 'Lamentablemente no podremos ir' : 'Lamentablemente no podré ir') + ' al baby shower de Julieta. ¡Un abrazo!';
-    const extra = $('mensaje-julieta').value.trim();
-    if (extra) texto += '\n\nMensaje para Julieta: ' + extra;
+    const texto = '¡Hola! ' + quien + (plural ? 'Confirmamos que vamos' : 'Confirmo que voy')
+      + ' al baby shower de Julieta ' + EVENTO.cuandoTexto + '.';
     $('enlace-whatsapp').href = 'https://wa.me/' + EVENTO.whatsapp + '?text=' + encodeURIComponent(texto);
-  }
-  function elegir(valor) {
-    respuesta = valor;
-    $('opcion-si').setAttribute('aria-pressed', String(valor === 'si'));
-    $('opcion-no').setAttribute('aria-pressed', String(valor === 'no'));
-    $('envio').hidden = false;
-    armarWhatsapp();
-  }
-  $('opcion-si').addEventListener('click', () => elegir('si'));
-  $('opcion-no').addEventListener('click', () => elegir('no'));
-  $('mensaje-julieta').addEventListener('input', armarWhatsapp);
+  })();
 
   // Música: canción de cuna de Brahms (dominio público) en cajita musical, generada en el navegador
   const C = 72, D = 74, E = 76, F = 77, G = 79, A = 81, B = 83, H = 84;
