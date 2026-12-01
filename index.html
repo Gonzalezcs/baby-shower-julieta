@@ -382,7 +382,7 @@
 
     <section class="saludo">
       <h2 id="saludo">¡Hola!</h2>
-      <p id="mensaje">Muy pronto llega nuestra Julieta y queremos celebrarlo contigo. Te esperamos para compartir una tarde llena de flores y cariño.</p>
+      <p id="mensaje">Muy pronto llega nuestra Julieta y queremos celebrarlo contigo. Te esperamos para compartir una tarde muy entretenida y llena de amor.</p>
     </section>
 
     <section class="cuenta" id="cuenta">
@@ -469,8 +469,8 @@
   const $ = (id) => document.getElementById(id);
   $('saludo').textContent = nombre ? '¡Hola, ' + nombre + '!' : '¡Hola!';
   $('mensaje').textContent = plural
-    ? 'Muy pronto llega nuestra Julieta y queremos celebrarlo con ustedes. Los esperamos para compartir una tarde llena de flores y cariño.'
-    : 'Muy pronto llega nuestra Julieta y queremos celebrarlo contigo. Te esperamos para compartir una tarde llena de flores y cariño.';
+    ? 'Muy pronto llega nuestra Julieta y queremos celebrarlo con ustedes. Los esperamos para compartir una tarde muy entretenida y llena de amor.'
+    : 'Muy pronto llega nuestra Julieta y queremos celebrarlo contigo. Te esperamos para compartir una tarde muy entretenida y llena de amor.';
   $('pregunta').textContent = plural ? '¿Podrán acompañarnos?' : '¿Podrás acompañarnos?';
   $('plazo').textContent = (plural ? 'Confírmennos' : 'Confírmanos') + ' lo antes posible.';
   $('texto-whatsapp').textContent = plural ? 'Les dejamos el mensaje listo' : 'Te dejamos el mensaje listo';
