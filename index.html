@@ -421,7 +421,7 @@
   <section class="confirmar">
     <div>
       <h2 class="guion" id="pregunta">¿Podrás acompañarnos?</h2>
-      <p id="plazo">Confírmanos antes del 10 de diciembre.</p>
+      <p id="plazo">Confírmanos lo antes posible.</p>
     </div>
 
     <div class="envio">
@@ -455,8 +455,7 @@
   const EVENTO = {
     inicio: new Date(2026, 11, 13, 15, 0, 0),
     whatsapp: '56982858212',
-    cuandoTexto: 'el domingo 13 de diciembre a las 15:00',
-    plazoTexto: '10 de diciembre'
+    cuandoTexto: 'el domingo 13 de diciembre a las 15:00'
   };
 
   // Invitados desde el link: ?i1=Camila&i2=Andrés
@@ -473,7 +472,7 @@
     ? 'Muy pronto llega nuestra Julieta y queremos celebrarlo con ustedes. Los esperamos para compartir una tarde llena de flores y cariño.'
     : 'Muy pronto llega nuestra Julieta y queremos celebrarlo contigo. Te esperamos para compartir una tarde llena de flores y cariño.';
   $('pregunta').textContent = plural ? '¿Podrán acompañarnos?' : '¿Podrás acompañarnos?';
-  $('plazo').textContent = (plural ? 'Confírmennos' : 'Confírmanos') + ' antes del ' + EVENTO.plazoTexto + '.';
+  $('plazo').textContent = (plural ? 'Confírmennos' : 'Confírmanos') + ' lo antes posible.';
   $('texto-whatsapp').textContent = plural ? 'Les dejamos el mensaje listo' : 'Te dejamos el mensaje listo';
   if (nombre) document.title = 'Baby shower de Julieta · ' + nombre;
 
